@@ -1,0 +1,54 @@
+openapi: 3.0.3
+info:
+  title: Prompt Optimizer API
+  version: 0.1.0
+servers:
+  - url: http://localhost:8000
+paths:
+  /optimize_prompt:
+    post:
+      summary: Analyze and optimize a prompt end-to-end
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OptimizeRequest'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OptimizeResponse'
+components:
+  schemas:
+    OptimizeRequest:
+      type: object
+      properties:
+        text:
+          type: string
+        task_type:
+          type: string
+        context:
+          type: string
+        user_id:
+          type: string
+      required: [text, task_type]
+    OptimizeResponse:
+      type: object
+      properties:
+        optimization_id:
+          type: string
+        original_prompt:
+          type: object
+        optimized_prompt:
+          type: object
+        optimization_process:
+          type: object
+        evaluation_results:
+          type: object
+        feedback_data:
+          type: object
+        performance_metrics:
+          type: object
